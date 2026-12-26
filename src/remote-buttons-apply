@@ -1,0 +1,25 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 namakoto
+# Root helper for remote-buttons. Reads "VENDOR PRODUCT SCANCODE ACTION" lines, rewrites the
+# hwdb file, then reconnects the named USB devices so the change (or removal) takes effect.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+conf=/etc/udev/hwdb.d/90-remote-buttons.hwdb
+in=$(head -c 4096)
+if printf '%s\n' "$in" | grep -v '^$' | grep -qvE '^[0-9A-F]{4} [0-9A-F]{4} [0-9a-f]{1,8} [a-z0-9_]{1,32}$'; then
+    echo "bad input" >&2; exit 2
+fi
+ids=$( { printf '%s\n' "$in"; [ -f $conf ] && sed -n 's/^evdev:input:b0003v\(....\)p\(....\).*/\1 \2/p' $conf; } | awk 'NF{print tolower($1" "$2)}' | sort -u)
+tmp=$(mktemp)
+{ echo "# written by remote-buttons"
+  printf '%s\n' "$in" | awk 'NF{k=$1" "$2; l[k]=l[k]" KEYBOARD_KEY_"$3"="$4"\n"} END{for(k in l){split(k,a," "); printf "\nevdev:input:b0003v%sp%s*\n%s", a[1], a[2], l[k]}}'
+} > "$tmp"
+install -m644 "$tmp" $conf; rm -f "$tmp"
+systemd-hwdb update
+for d in /sys/bus/usb/devices/*; do
+    [ -f "$d/idVendor" ] || continue
+    if printf '%s\n' "$ids" | grep -qx "$(cat "$d/idVendor") $(cat "$d/idProduct")"; then
+        echo 0 > "$d/authorized"; sleep 1; echo 1 > "$d/authorized"
+    fi
+done

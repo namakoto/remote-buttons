@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Remote buttons
+Comment=Choose what your remote control buttons do
+Exec=/usr/local/bin/remote-buttons
+Icon=remote-buttons
+Terminal=false
+Categories=Qt;Settings;HardwareSettings;
+Keywords=remote;air mouse;button;key;remap;

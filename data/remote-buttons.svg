@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Copyright (c) 2026 namakoto, MIT -->
+  <rect x="17" y="3" width="30" height="58" rx="11" fill="#2f3542" stroke="#aab4c8" stroke-width="2"/>
+  <circle cx="32" cy="12" r="3" fill="#ff5d5d"/>
+  <circle cx="32" cy="27" r="10" fill="#4a5468"/>
+  <circle cx="32" cy="27" r="4" fill="#4fc3f7"/>
+  <g fill="#e8ecf4"><circle cx="25" cy="44" r="3"/><circle cx="39" cy="44" r="3"/><circle cx="25" cy="53" r="3"/><circle cx="39" cy="53" r="3"/></g>
+</svg>
