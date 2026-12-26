@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 namakoto
+// Copyright (c) 2026 namakoto (https://github.com/namakoto)
 // Remote buttons: press a button, pick what it does. A button can send any key (udev hwdb file,
 // written by remote-buttons-apply as root), or do a window action or run a command: it then sends a
 // spare key (F13-F18) that a labwc keybind in the user's rc.xml acts on. Nothing stays running.

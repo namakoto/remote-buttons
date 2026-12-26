@@ -3,7 +3,7 @@
 Press a button on a USB remote or air mouse and choose what it does: any key, a window action
 (full screen, maximize, close, next) or a command. Nothing keeps running after you close the window.
 
-By namakoto. MIT licence: free to use and change; keep the copyright notice.
+By [namakoto](https://github.com/namakoto). MIT licence: free to use and change; keep the copyright notice.
 
 ## How it works
 

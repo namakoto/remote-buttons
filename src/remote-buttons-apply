@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 namakoto
+# Copyright (c) 2026 namakoto (https://github.com/namakoto)
 # Root helper for remote-buttons. Reads "VENDOR PRODUCT SCANCODE ACTION" lines, rewrites the
 # hwdb file, then reconnects the named USB devices so the change (or removal) takes effect.
 set -eu
